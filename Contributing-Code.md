@@ -17,6 +17,63 @@ git push origin nameOfYourNewBranch #push the branch on the remote origin
 Then we advise to create your PR from the github website, make sure to read your changes again.
 More documentation here : https://git-scm.com/documentation
 
+### Coding Guidelines
+
+Go Coding Style Guidelines
+You must follow the golint guide style when coding in Go. You must also know by heart Effective Go.
+Install the linter on your system and add it to your pre-commit hook.
+
+### Do's and don'ts
+
+DO
+* Be consistent.
+* Use symmetry. If you provide a way to do something, provide a way to undo it.
+* All public methods and functions must be commented.
+* A comment has a space between // and the first letter.
+* A comment starts with a capitalized letter and ends with a final dot.
+* Be careful with the commenting. This could be released to GoDoc at anytime.
+* An interface or a struct Thing comment should be in the form of "// A Thing is a thing", not "// Thing is a thing"
+* Code must go straight to the point. Do not over engineer by thinking "maybe one day". If that day comes, update your code.
+* Use short explicit name for variables. "objectThatMayBeCreatedIfEverythingIsFine" is overkill. "obj" is enough. Use best judgement.
+* A function must do what its name says. "catchPokemon(pokeball) bool" should not get an int as parameters, and do an addition.
+* Always keep in mind that your code might/will be open source. People will see what you did. Be proud. If not proud, add a Todo
+* Organize your packages consistently. 
+* Skip a line between the function declaration and the first line of code.
+* A constructor must use the "return &Struct{a: 1}" pattern, not "newthing:= &Struct{}; thing.a = 1; return a".
+* Always provide a way to understand what went wrong or what went well in a function/method. A log is useless.
+* A function or method that starts by "Is" or "Are" must return a boolean.
+* Order of appearance of methods should be consistent:
+* Imports
+* Constants (if any)
+* Variables (if any)
+* Helper functions (if any)
+* Main structure
+* Constructor (if any)
+* Implemented interface methods (if any)
+* Public methods (if any)
+* Private methods (if any)
+
+DON'T
+
+* Do not write more than a main structure per file.
+* Do not ignore returned errors. Never. Handle them, or pass them back. You can use github.com/kisielk/errcheck to help you find them.
+* Do not over log. Go philosophy is "no news, good news". Carefully minimize all logs above the "debug" level.
+* Do not put logs in a helper functions. Return an error and let the main program decide what to do.
+* Don't use new().
+* Do not pass entire structure down, because at some point you need one value. Just pass the value. (see "maybe one day" point)
+* Do not export methods if they are not used outside of the package (see "maybe one day" point)
+* Do not let an unused function in the code, delete it. Use Go Oracle to find the referrers if needed. (if we need it later, git is our friend)
+* Do not let Todos hanging in the code forever. Fix them asap.
+* Do not overuse wrappers. If a library provides a structure that matches what you need, use it  (see "maybe one day" point).
+* Do not store duplicate information: a.Name = b.Name, a.B = b. a.B.Name is enough
+* Don't use strings. Strings are bad for anything else than giving information to a human. Use a constant or a structure.
+* Do not copy and paste business logic code. If you need the same code twice, write a function.
+* Do not use map[string]map[string]chan map[string]bool, create a Type.
+* Do not pass information through maps. Maps content cannot be controlled by the compiler (see "don't use string" point)
+* Do not overused go routines. Remember that if someone wants to thread something, he can use "go" himself. Leave the guy a choice.
+* Do not let old naming. If a structure doesn't do what it did in the beginning, rename it. gorename is our friend here.
+* Do not paste StackOverflow code without understanding exactly what it does. You should also add a backlink.
+
 ### Commit Messages
 
 The style and format of your commit messages are very important to the health of the project. A good commit message helps not only users reading the release notes, but also your fellow Aporeto developers as they review git log or git blame to figure out what you were doing.
