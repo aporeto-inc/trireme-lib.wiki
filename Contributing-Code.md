@@ -127,7 +127,7 @@ Fixes #1234
 or in the case of multiple issues, like this:
 
 ```
-Fixes AD-1234, AD-2345
+Fixes 1234, 2345
 ```
 
 Issues that a commit references without closing them should be listed on a separate line in the footer with the prefix "Refs", like this:
@@ -160,5 +160,5 @@ did not work with the lib configobj.
 We now make sure to install the version 2.7 of Python by specifying the version when installing
 Python.
   
-Fixes AD-1234
+Fixes 1234
 ```
