@@ -36,7 +36,6 @@ DO
 * Code must go straight to the point. Do not over engineer by thinking "maybe one day". If that day comes, update your code.
 * Use short explicit name for variables. "objectThatMayBeCreatedIfEverythingIsFine" is overkill. "obj" is enough. Use best judgement.
 * A function must do what its name says. "catchPokemon(pokeball) bool" should not get an int as parameters, and do an addition.
-* Always keep in mind that your code might/will be open source. People will see what you did. Be proud. If not proud, add a Todo
 * Organize your packages consistently. 
 * Skip a line between the function declaration and the first line of code.
 * A constructor must use the "return &Struct{a: 1}" pattern, not "newthing:= &Struct{}; thing.a = 1; return a".
@@ -76,7 +75,7 @@ DON'T
 
 ### Commit Messages
 
-The style and format of your commit messages are very important to the health of the project. A good commit message helps not only users reading the release notes, but also your fellow Aporeto developers as they review git log or git blame to figure out what you were doing.
+The style and format of your commit messages are very important to the health of the project. A good commit message helps not only users reading the release notes, but also your fellow developers as they review git log or git blame to figure out what you were doing.
 
 Commit messages should be in the following format:
 
