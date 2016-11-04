@@ -3,6 +3,7 @@ Welcome to the trireme wiki!
 ## Contributing
 
 - [Contributing Code](https://github.com/aporeto-inc/trireme/wiki/Contributing-Code)
+- [Issue/PR Lifecycle](https://github.com/aporeto-inc/trireme/wiki/Issue/PR-Lifecycle)
 
 ## Documentation
 
